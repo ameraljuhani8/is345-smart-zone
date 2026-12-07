@@ -1,2 +1,0 @@
-@model IEnumerable<items>
-<h1>Items List</h1><table><tr><th>Category</th><th>Name</th><th>Description</th><th>Price</th><th>Quantity</th></tr>@foreach(var item in Model){<tr><td>@item.category</td><td>@item.name</td><td>@item.description</td><td>@item.price</td><td>@item.quantity</td></tr>}</table>

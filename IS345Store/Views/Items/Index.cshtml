@@ -1,6 +1,0 @@
-@model IEnumerable<items>
-<h1>Items Management</h1>
-@if(ViewBag.IsAdmin == true){<details><summary class="btn">Add new item</summary><partial name="_AddItem" model="new items()" /></details>}
-<table><thead><tr><th>Name</th><th>Price (SAR)</th><th>Image</th><th>Actions</th></tr></thead><tbody>
-@foreach(var item in Model){<tr><td>@item.name</td><td>@item.price</td><td>@if(!string.IsNullOrEmpty(item.imgfile)){<img src="~/images/@item.imgfile" width="80" height="65" alt="@item.name"/>}</td><td><a class="btn" asp-action="Details" asp-route-id="@item.Id">Details</a> @if(ViewBag.IsAdmin == true){<a class="btn" asp-action="Edit" asp-route-id="@item.Id">Edit</a> <a class="btn" asp-action="Delete" asp-route-id="@item.Id">Delete</a>}</td></tr>}
-</tbody></table>

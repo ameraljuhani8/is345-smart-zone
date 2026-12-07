@@ -1,0 +1,58 @@
+@model IEnumerable<items>
+
+<h1>Items Management</h1>
+
+@if (ViewBag.IsAdmin == true)
+{
+    <button type="button" class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#addItemModal">
+        Add new item
+    </button>
+
+    <div class="modal fade" id="addItemModal" tabindex="-1" aria-labelledby="addItemModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addItemModalLabel">Add new item</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <partial name="_AddItem" model="new items()" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.name</td>
+                <td>@item.price</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.imgfile))
+                    {
+                        <img src="~/images/@item.imgfile" width="55" height="65" alt="@item.name" />
+                    }
+                </td>
+                <td>
+                    <a class="btn btn-info text-white" asp-action="Details" asp-route-id="@item.Id">Detail</a>
+                    @if (ViewBag.IsAdmin == true)
+                    {
+                        <a class="btn btn-warning" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

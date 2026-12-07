@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingCartMobileApp.MainPage"
+             Title="Customer Login"
+             BackgroundImageSource="storebackground.jpg">
+
+
+    <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
+        <Label Text="Smart Zone - Customer Login"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+             <Entry x:Name="username"
+               Placeholder="Username"
+               ClearButtonVisibility="WhileEditing" />
+
+        <Entry x:Name="password"
+               Placeholder="Password"
+               IsPassword="True"
+               ClearButtonVisibility="WhileEditing" />
+
+            <Button x:Name="LoginButton"
+            Text="Login"
+            Clicked="OnLoginClicked"
+            HorizontalOptions="Center"
+            WidthRequest="140"
+            HeightRequest="42"
+            FontSize="15"
+            FontAttributes="Bold"
+            BackgroundColor="#2563eb"
+            TextColor="White"
+            CornerRadius="8" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

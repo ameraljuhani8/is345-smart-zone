@@ -1,0 +1,13 @@
+@model items 
+
+<h1>Delete item</h1>
+
+<p>Delete @Model.name?</p>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    
+<button>Confirm delete</button> 
+    
+<a asp-action="Index">Cancel</a>
+
+</form>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingCartMobileApp.CartPage"
+             Title="My Cart"
+             BackgroundColor="#05162B">
+
+    <ScrollView>
+        <StackLayout VerticalOptions="Center" Padding="15" Spacing="10" >
+            <ListView  HasUnevenRows="true" x:Name="myListView"  SelectionMode="None" HeightRequest="260">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Padding="8" Spacing="4" >
+                                <Image Source="{Binding ImageUrl}"
+                                       HeightRequest="60"    
+                                       WidthRequest="60" 
+                                       HorizontalOptions="Center"/>
+                                <Label  Text="{Binding Price, StringFormat='{0:0.00} SR'}"
+                                        TextColor="#E61C1C"
+                                        HorizontalOptions="Center"    />
+                                <Label Text="{Binding Title}"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="{Binding info}" 
+                                       TextColor="Green"
+                                       HorizontalOptions="Center"/>
+                                <StackLayout Orientation="Horizontal"
+                                             Spacing="10"
+                                             HorizontalOptions="Center">
+                                    <Label FontSize="Medium" Text="{Binding Source={x:Reference _stepper}, Path=Value, StringFormat='Quantity {0}'}" VerticalOptions="CenterAndExpand" />
+                                    <Stepper x:Name="_stepper" Minimum="0"   Maximum="100" Value="{Binding quant}"  Increment="1" HorizontalOptions="Center" />
+                                </StackLayout>
+
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <Button Text="buy" Clicked="Buy_Clicked" BackgroundColor="Blue" TextColor="White"   CornerRadius="20" />
+            <ImageButton Source="home.jpg"  HeightRequest="50" Clicked="Home_Clicked" Margin="5" />
+            <ImageButton Source="logout.jpg"  HeightRequest="50" Clicked="Logout_Clicked" Margin="5" />
+
+        </StackLayout>
+    </ScrollView>
+    
+</ContentPage>

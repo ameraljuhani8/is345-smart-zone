@@ -1,0 +1,6 @@
+@model items
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <partial name="_Fields" model="Model" />
+    <button type="submit" class="btn btn-primary">Add item</button>
+</form>

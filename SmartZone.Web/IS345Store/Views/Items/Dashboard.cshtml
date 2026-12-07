@@ -1,0 +1,99 @@
+@model IEnumerable<IS345Store.Models.items>
+
+<h2 class="mb-4">Smart Zone Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header text-white fw-bold text-center" style="background-color:#05162B;">
+                Total Items
+            </div>
+            <div class="card-body text-center">
+                <img src="~/images/smartzonelogo.png" alt="Total Items" width="48" height="48" class="mb-2" />
+                <div class="text-muted">Number of Items</div>
+                <h3 class="mt-1 mb-0">@ViewBag.Total</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header text-white fw-bold text-center" style="background-color:#05162B;">
+                Ordered Quantity
+            </div>
+            <div class="card-body text-center">
+                <img src="~/images/smartzonelogo.png" alt="Ordered Quantity" width="48" height="48" class="mb-2" />
+                <div class="text-muted">Sum of Ordered Quantity</div>
+                <h3 class="mt-1 mb-0">@ViewBag.Sold</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm p-3">
+    <h4 class="mb-3">Items by Category</h4>
+    <div class="d-flex flex-wrap align-items-center gap-4">
+        <canvas id="pie" width="300" height="300"></canvas>
+        <ul id="legend" class="list-unstyled mb-0"></ul>
+    </div>
+</div>
+
+@{
+    var groups = Model
+        .GroupBy(i => i.category)
+        .Select(g => new { category = g.Key, count = g.Count() })
+        .ToList();
+}
+
+<script>
+    const categoryNames = {
+        1: 'Apple',
+        2: 'Android',
+        3: 'Samsung'
+    };
+
+    const data = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(groups));
+    const canvas = document.getElementById('pie');
+    const ctx = canvas.getContext('2d');
+    const total = data.reduce((s, x) => s + x.count, 0);
+    let start = -Math.PI / 2;
+
+    if (!total) {
+        ctx.font = '16px sans-serif';
+        ctx.fillText('No items', 110, 150);
+    } else {
+        for (let i = 0; i < data.length; i++) {
+            const sliceAngle = 2 * Math.PI * data[i].count / total;
+            const end = start + sliceAngle;
+            const color = 'hsl(' + ((i * 137) % 360) + ',65%,48%)';
+            const percent = Math.round((data[i].count / total) * 100);
+            const label = categoryNames[data[i].category] ?? ('Category ' + data[i].category);
+
+            ctx.beginPath();
+            ctx.moveTo(150, 150);
+            ctx.arc(150, 150, 130, start, end);
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+
+            if (percent >= 8) {
+                const mid = start + sliceAngle / 2;
+                const tx = 150 + Math.cos(mid) * 75;
+                const ty = 150 + Math.sin(mid) * 75;
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 14px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(percent + '%', tx, ty);
+            }
+
+            start = end;
+
+            const li = document.createElement('li');
+            li.className = 'mb-1 fw-semibold';
+            li.textContent = label + ': ' + data[i].count + ' (' + percent + '%)';
+            li.style.color = color;
+            document.getElementById('legend').appendChild(li);
+        }
+    }
+</script>
