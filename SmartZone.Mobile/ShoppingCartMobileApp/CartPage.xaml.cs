@@ -91,7 +91,7 @@ public partial class CartPage : ContentPage
         comm.ExecuteNonQuery();
         con.Close();
 
-        DisplayAlert("Alert", "Thank You for your purchase you need to pay" + tot, "OK");
+        DisplayAlert("Alert", "Thank you for your purchase. You need to pay " + tot, "OK");
 
         BuyItems.Clear();
         myListView.ItemsSource = null;
