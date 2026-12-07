@@ -1,6 +1,6 @@
 -- Demo data from Fahad's database (sent 2026-12-07), so every machine shows the same store.
 -- Customer names, emails and locations were tidied up for the demo (yaz is now Yazan).
--- Run it in SQL Server after Database_Tables.sql.
+-- Run it in SQL Server after SmartZone_Tables.sql.
 -- It empties all five tables first, so it is safe to run more than once.
 -- Passwords: admin and Fahad use 1234, the customers use 1111.
 -- Item names must be unique: the cart and Buy find items by name.

@@ -9,11 +9,11 @@ public partial class ItemsPage : ContentPage
     {
         InitializeComponent();
         ItemC.Add(new ItemCata
-        { cataTitle = "IOS Phones", ImageUrl = "ioscata.png", cata = 1 });
+        { cataTitle = "Apple Phones", ImageUrl = "category_apple.png", cata = 1 });
         ItemC.Add(new ItemCata
-        { cataTitle = "Andriod Phones", ImageUrl = "androidcata.png", cata = 2 });
+        { cataTitle = "Android Phones", ImageUrl = "category_android.png", cata = 2 });
         ItemC.Add(new ItemCata
-        { cataTitle = "Samsung Phones", ImageUrl = "samsungcata.jpg", cata = 3 });
+        { cataTitle = "Samsung Phones", ImageUrl = "category_samsung.jpg", cata = 3 });
 
         collView.ItemsSource = ItemC;
 

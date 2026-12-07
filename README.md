@@ -7,8 +7,8 @@ An online store for Apple, Android and Samsung phones, built for IS345 (Web Appl
 
 ## Running the website
 
-1. In SQL Server, run `SmartZone.Web/Database_Tables.sql`, then `SmartZone.Web/SmartZone_DemoData.sql`.
-2. Open `SmartZone.Web/IS345Store.sln` in Visual Studio 2022 and press F5.
+1. In SQL Server, run `SmartZone.Web/SmartZone_Tables.sql`, then `SmartZone.Web/SmartZone_DemoData.sql`.
+2. Open `SmartZone.Web/SmartZone.Web.sln` in Visual Studio 2022 and press F5.
 
 The connection string is `DefaultConnection` in `appsettings.json` (LocalDB by default).
 

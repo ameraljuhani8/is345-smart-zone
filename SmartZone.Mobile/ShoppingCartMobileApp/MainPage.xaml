@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ShoppingCartMobileApp.MainPage"
              Title="Customer Login"
-             BackgroundImageSource="storebackground.jpg">
+             BackgroundImageSource="store_background.jpg">
 
 
     <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">

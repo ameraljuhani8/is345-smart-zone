@@ -61,7 +61,7 @@
                                    HorizontalOptions="Center"
                                    TextColor="#E61C1C"
                                    FontAttributes="Bold" />
-                            <Image Source="addcart.png"
+                            <Image Source="add_cart.png"
                                    HeightRequest="40"
                                    WidthRequest="90"
                                    HorizontalOptions="Center">
