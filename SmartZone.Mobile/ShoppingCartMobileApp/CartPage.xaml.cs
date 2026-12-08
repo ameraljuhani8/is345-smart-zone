@@ -45,7 +45,7 @@ public partial class CartPage : ContentPage
         SqlConnection con = new SqlConnection("Data Source=(LocalDB)\\MSSQLLocalDB;Initial Catalog=IS345_StoreDB;Integrated Security=True;Connect Timeout=30;Encrypt=True");
         string sql = "";
         string custname = Preferences.Get("Name", ""); // login Local Storage  - Preferences
-        sql = "insert into orders (custname,orderdate,total) values ( '" + custname + "' , '" + DateTime.Today + "', '0' )";
+        sql = "insert into orders (custname,orderdate,total) values ( '" + custname + "' , '" + DateTime.Today.ToString("yyyy-MM-dd") + "', '0' )";
         con.Open();
         SqlCommand comm = new SqlCommand(sql, con);
         comm.ExecuteNonQuery();
